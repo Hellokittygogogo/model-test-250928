@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>工具合集 - 老郑工具箱</title>
+  <meta name="description" content="老郑工具箱的工具合集，收录了多个实用小工具，持续更新中。">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <header class="container">
+    <h1>工具合集</h1>
+    <nav>
+      <a href="./index.html">首页</a>
+      <a href="./tool.html">工具页</a>
+      <a href="./about.html">关于</a>
+    </nav>
+  </header>
+
+  <!-- 这里是你的工具们 -->
+  <main class="container">
+    <!-- 工具 1：计算器 -->
+    <section class="card tool">
+      <h2>计算器</h2>
+      <input id="num1" type="number"> +
+      <input id="num2" type="number">
+      <button onclick="calc()">=</button>
+      <span id="result"></span>
+      <script>
+        function calc() {
+          let a = parseFloat(document.getElementById("num1").value || 0);
+          let b = parseFloat(document.getElementById("num2").value || 0);
+          document.getElementById("result").innerText = a + b;
+        }
+      </script>
+    </section>
+
+    <!-- 工具 2：倒计时 -->
+    <section class="card tool">
+      <h2>倒计时</h2>
+      <p id="countdown"></p>
+      <script>
+        function updateCountdown() {
+          let target = new Date("2025-12-31");
+          let now = new Date();
+          let diff = target - now;
+          let days = Math.floor(diff / (1000*60*60*24));
+          document.getElementById("countdown").innerText = "距离 2025-12-31 还有 " + days + " 天";
+        }
+        setInterval(updateCountdown, 1000);
+      </script>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <small>© <span id="year"></span> 老郑出品</small>
+  </footer>
+</body>
+</html>
